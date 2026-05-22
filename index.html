@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechBuy | Loja de Informática e Eletrônicos</title>
+  <meta name="description" content="TechBuy: loja de informática, computadores, eletrônicos, CFTV, automação, sonorização, cabos e acessórios em Salvador." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071014;
+      --surface: #0d1a20;
+      --surface-2: #12252d;
+      --line: rgba(255,255,255,.12);
+      --text: #eef8fb;
+      --muted: #a8bac1;
+      --brand: #00d1ff;
+      --brand-2: #39ff88;
+      --accent: #ffcf4a;
+      --danger: #ff5c7a;
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 5%, rgba(0,209,255,.14), transparent 28rem),
+        radial-gradient(circle at 88% 18%, rgba(57,255,136,.11), transparent 24rem),
+        linear-gradient(180deg, #071014 0%, #0a151a 42%, #081115 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7,16,20,.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      font-size: 1.25rem;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0,209,255,.35);
+      background: rgba(255,255,255,.96);
+      border-radius: var(--radius);
+      box-shadow: 0 0 24px rgba(0,209,255,.22);
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 5px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a,
+    .menu button {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+      border-radius: var(--radius);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible,
+    .menu button:hover,
+    .menu button:focus-visible {
+      color: var(--text);
+      background: rgba(255,255,255,.08);
+      outline: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 74px);
+      display: grid;
+      align-items: center;
+      padding: 54px 0 34px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand-2);
+      font-weight: 800;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand-2);
+      box-shadow: 0 0 0 7px rgba(57,255,136,.12);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: clamp(2.55rem, 6vw, 5.6rem);
+      line-height: .95;
+      letter-spacing: 0;
+      margin-bottom: 24px;
+    }
+
+    .lead {
+      max-width: 680px;
+      color: #c7d8de;
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 800;
+      color: #061014;
+      background: var(--brand);
+      box-shadow: 0 12px 28px rgba(0,209,255,.18);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .hero-machine {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(18,37,45,.92), rgba(8,18,23,.96)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 56px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-machine::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, transparent 0 48%, rgba(0,209,255,.18) 48% 52%, transparent 52%),
+        linear-gradient(0deg, rgba(255,255,255,.05), transparent 40%);
+    }
+
+    .pc-case {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(70%, 320px);
+      aspect-ratio: 3 / 4;
+      transform: translate(-50%, -48%);
+      border: 1px solid rgba(0,209,255,.45);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(0,0,0,.46), rgba(255,255,255,.07));
+      box-shadow: inset 0 0 35px rgba(0,209,255,.11), 0 0 80px rgba(0,209,255,.15);
+    }
+
+    .pc-case::before,
+    .pc-case::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(57,255,136,.55);
+      background: radial-gradient(circle, rgba(57,255,136,.45), rgba(0,209,255,.08) 42%, transparent 43%);
+      box-shadow: 0 0 28px rgba(57,255,136,.24);
+    }
+
+    .pc-case::before { width: 118px; height: 118px; left: 32px; top: 42px; }
+    .pc-case::after { width: 86px; height: 86px; right: 34px; bottom: 54px; }
+
+    .chip {
+      position: absolute;
+      right: 26px;
+      top: 34px;
+      width: 88px;
+      height: 88px;
+      border: 1px solid rgba(255,207,74,.6);
+      border-radius: var(--radius);
+      background: rgba(255,207,74,.14);
+    }
+
+    .chip::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255,207,74,.7);
+      border-radius: 4px;
+    }
+
+    .stat-strip {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 14px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7,16,20,.72);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--brand);
+      font-size: 1.35rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    section { padding: 86px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: 0;
+      margin-bottom: 12px;
+    }
+
+    .section-head p,
+    .section-copy {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product {
+      min-height: 268px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(18,37,45,.82), rgba(9,20,25,.95));
+      box-shadow: 0 10px 30px rgba(0,0,0,.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .product-visual {
+      min-height: 94px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(0,209,255,.12), rgba(57,255,136,.08)),
+        rgba(255,255,255,.04);
+    }
+
+    .product svg { width: 58px; height: 58px; stroke: var(--brand); }
+
+    .product h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .product p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--brand-2);
+      font-weight: 800;
+    }
+
+    .detail {
+      color: #d9e8ed;
+      font-size: .84rem;
+      line-height: 1.5;
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+
+    .buy-mini {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0,209,255,.38);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(0,209,255,.12);
+      cursor: pointer;
+    }
+
+    .builder {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .parts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .part {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(18,37,45,.72);
+      padding: 16px;
+    }
+
+    .part label {
+      display: block;
+      font-size: .86rem;
+      color: var(--brand);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .part select {
+      width: 100%;
+      min-height: 44px;
+      color: var(--text);
+      background: #09171d;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .summary {
+      position: sticky;
+      top: 96px;
+      border: 1px solid rgba(0,209,255,.25);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(18,37,45,.96), rgba(7,16,20,.98));
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .summary h3 { font-size: 1.35rem; margin-bottom: 16px; }
+
+    .summary-list {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding-bottom: 10px;
+    }
+
+    .summary-list span:last-child {
+      color: var(--text);
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .total strong {
+      color: var(--brand-2);
+      font-size: 1.8rem;
+    }
+
+    .full { width: 100%; }
+
+    .about-band {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .timeline {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: rgba(9,20,25,.8);
+    }
+
+    .timeline strong {
+      display: block;
+      color: var(--accent);
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .timeline span { color: var(--muted); }
+
+    .about-text p {
+      color: #c4d4da;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(18,37,45,.72);
+      padding: 20px;
+      min-height: 150px;
+    }
+
+    .contact-card svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--brand-2);
+      margin-bottom: 16px;
+    }
+
+    .contact-card h3 { margin-bottom: 8px; }
+    .contact-card p { color: var(--muted); line-height: 1.6; margin-bottom: 0; }
+
+    .admin-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background: rgba(4,9,12,.76);
+      backdrop-filter: blur(12px);
+      padding: 22px;
+      overflow: auto;
+    }
+
+    .admin-panel.open { display: block; }
+
+    .admin-shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #09151a;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(18,37,45,.82);
+    }
+
+    .admin-head h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .tab-btn.active {
+      color: #061014;
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .admin-body {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .admin-form,
+    .admin-list {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.035);
+      padding: 16px;
+    }
+
+    .admin-form h3,
+    .admin-list h3 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      min-height: 42px;
+      color: var(--text);
+      background: #071014;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .admin-items {
+      display: grid;
+      gap: 10px;
+      max-height: 540px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .admin-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: rgba(7,16,20,.72);
+    }
+
+    .admin-item strong { display: block; margin-bottom: 4px; }
+    .admin-item span { color: var(--muted); font-size: .86rem; line-height: 1.45; }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .small-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .small-btn.delete {
+      color: #fff;
+      border-color: rgba(255,92,122,.45);
+      background: rgba(255,92,122,.16);
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      background: #060d11;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .builder,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { min-height: auto; }
+      .hero-machine { min-height: 430px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary { position: static; }
+      .contact { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .menu {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .menu a {
+        padding: 9px 10px;
+        font-size: .8rem;
+      }
+
+      .products,
+      .parts {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 62px 0; }
+      .section-head { display: block; }
+      .hero-machine { min-height: 360px; }
+      .stat-strip { grid-template-columns: 1fr; }
+      .stat strong { font-size: 1.05rem; }
+      .admin-panel { padding: 10px; }
+      .admin-body { grid-template-columns: 1fr; }
+      .admin-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Menu principal">
+      <a class="brand" href="#home" aria-label="TechBuy home">
+        <span class="brand-mark" aria-hidden="true">
+          <img id="siteLogo" src="nova%20logo.png" alt="">
+        </span>
+        TechBuy
+      </a>
+      <div class="menu">
+        <a href="#home">HOME</a>
+        <a href="#sobre">SOBRE</a>
+        <a href="#contato">CONTATO</a>
+        <a href="#comprar">COMPRAR</a>
+        <a href="#monte-seu-pc">MONTE SEU PC</a>
+        <button type="button" id="openAdmin">ADMIN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="pulse"></span>Informática, eletrônicos e soluções integradas</span>
+          <h1>TechBuy</h1>
+          <p class="lead">Computadores, componentes, CFTV, automação, sonorização e acessórios com atendimento especializado para residências, empresas e projetos sob medida.</p>
+          <div class="actions">
+            <a class="btn" href="#comprar">Comprar agora</a>
+            <a class="btn secondary" href="#monte-seu-pc">Montar meu PC</a>
+          </div>
+        </div>
+        <div class="hero-machine" aria-label="Computador gamer iluminado">
+          <div class="pc-case">
+            <span class="chip" aria-hidden="true"></span>
+          </div>
+          <div class="stat-strip">
+            <div class="stat"><strong>2008</strong><span>desde</span></div>
+            <div class="stat"><strong>PC</strong><span>sob medida</span></div>
+            <div class="stat"><strong>CFTV</strong><span>projetos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comprar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Comprar</h2>
+            <p>Produtos essenciais para upgrade, trabalho, segurança e entretenimento.</p>
+          </div>
+          <a class="btn secondary" href="#contato">Falar com vendedor</a>
+        </div>
+        <div class="products" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section id="monte-seu-pc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Monte seu PC</h2>
+            <p>Escolha cada peça e veja uma estimativa do conjunto. Depois envie a configuração para atendimento.</p>
+          </div>
+        </div>
+
+        <div class="builder">
+          <div class="parts">
+            <div class="part">
+              <label for="placa-mae">Placa Mãe</label>
+              <select id="placa-mae" data-part="Placa Mãe"></select>
+            </div>
+            <div class="part">
+              <label for="processador">Processador</label>
+              <select id="processador" data-part="Processador"></select>
+            </div>
+            <div class="part">
+              <label for="ssd">SSD</label>
+              <select id="ssd" data-part="SSD"></select>
+            </div>
+            <div class="part">
+              <label for="memoria">Memória</label>
+              <select id="memoria" data-part="Memória"></select>
+            </div>
+            <div class="part">
+              <label for="gabinete">Gabinete</label>
+              <select id="gabinete" data-part="Gabinete"></select>
+            </div>
+            <div class="part">
+              <label for="teclado">Teclado</label>
+              <select id="teclado" data-part="Teclado"></select>
+            </div>
+            <div class="part">
+              <label for="mouse">Mouse</label>
+              <select id="mouse" data-part="Mouse"></select>
+            </div>
+            <div class="part">
+              <label for="monitor">Monitor</label>
+              <select id="monitor" data-part="Monitor"></select>
+            </div>
+          </div>
+
+          <aside class="summary" aria-live="polite">
+            <h3>Configuração</h3>
+            <ul class="summary-list" id="summaryList"></ul>
+            <div class="total">
+              <span>Total estimado</span>
+              <strong id="totalPrice">R$ 0</strong>
+            </div>
+            <a class="btn full" id="whatsappBuild" href="https://wa.me/5571993019981" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" id="sobre">
+      <div class="container about-grid">
+        <div class="timeline">
+          <strong>2008</strong>
+          <span>Fundação da TechBuy em Salvador, com foco em informática, computadores e atendimento especializado.</span>
+        </div>
+        <div class="about-text">
+          <h2>Sobre</h2>
+          <p>A TechBuy é uma empresa fundada em 2008, especializada comércio de informática e computadores, que nasceu com o propósito de oferecer tecnologia de qualidade, atendimento personalizado e soluções completas para seus clientes. Desde o início, construiu sua reputação com base na confiança, na excelência técnica e no compromisso com a inovação.</p>
+          <p>Com o crescimento do mercado e a constante evolução tecnológica, a TechBuy ampliou seu portfólio de produtos e serviços, passando a oferecer também soluções em CFTV (Circuito Fechado de TV), Motores de Portão, Sonorização de Ambiente e uma linha completa de cabos e acessórios. Essa expansão permitiu à empresa atender tanto clientes residenciais quanto comerciais, oferecendo projetos integrados em segurança, automação e infraestrutura.</p>
+          <p>Ao longo dos anos, a TechBuy consolidou-se como referência no setor, combinando produtos de marcas reconhecidas com suporte técnico especializado. Seu compromisso é proporcionar soluções eficientes, seguras e tecnológicas, sempre acompanhando as tendências do mercado para garantir o melhor custo-benefício.</p>
+          <p>Mais do que vender produtos, a Techbuy entrega confiança, inovação e tecnologia para transformar ambientes e conectar pessoas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contato</h2>
+            <p>Fale com a TechBuy para compras, orçamentos, manutenção, projetos de segurança e soluções para sua empresa.</p>
+          </div>
+        </div>
+        <div class="contact">
+          <article class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.63 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.2a2 2 0 0 1 2.11-.45c.83.3 1.7.51 2.6.63A2 2 0 0 1 22 16.92z"></path></svg>
+            <h3>Telefone</h3>
+            <p><a href="tel:+557133730558">(71) 3373-0558</a></p>
+          </article>
+          <article class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-1.2 4.34A8.5 8.5 0 0 1 12.5 20 8.4 8.4 0 0 1 8.16 18.8L3 20l1.2-5.16A8.4 8.4 0 0 1 3 10.5 8.5 8.5 0 0 1 7.16 3.2 8.4 8.4 0 0 1 11.5 2h.5A8.5 8.5 0 0 1 21 11.5z"></path></svg>
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/5571993019981" target="_blank" rel="noopener">(71) 99301-9981</a></p>
+          </article>
+          <article class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <h3>Endereço</h3>
+            <p>Edf. Candeal Center - Av. Antônio Carlos Magalhães, 1962 - Loja 03 - Brotas, Salvador - BA, 40280-000</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>TechBuy - Tecnologia, confiança e inovação.</span>
+      <span>Salvador - BA</span>
+    </div>
+  </footer>
+
+  <div class="admin-panel" id="adminPanel" aria-hidden="true">
+    <div class="admin-shell" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-head">
+        <h2 id="adminTitle">Administração TechBuy</h2>
+        <button class="icon-btn" type="button" id="closeAdmin" aria-label="Fechar administração">X</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab-btn active" type="button" data-admin-tab="productsAdmin">Produtos</button>
+        <button class="tab-btn" type="button" data-admin-tab="partsAdmin">Monte seu PC</button>
+      </div>
+
+      <div class="admin-body" id="productsAdmin">
+        <form class="admin-form" id="productForm">
+          <h3>Produto</h3>
+          <input type="hidden" id="productId">
+          <div class="field">
+            <label for="productName">Nome</label>
+            <input id="productName" required placeholder="Ex.: Notebook corporativo">
+          </div>
+          <div class="field">
+            <label for="productDescription">Descrição</label>
+            <textarea id="productDescription" required placeholder="Descrição curta do produto"></textarea>
+          </div>
+          <div class="field">
+            <label for="productDetails">Detalhes</label>
+            <textarea id="productDetails" placeholder="Especificações, garantia, marcas ou observações"></textarea>
+          </div>
+          <div class="field">
+            <label for="productPrice">Preço</label>
+            <input id="productPrice" type="number" min="0" step="1" required placeholder="1499">
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Salvar produto</button>
+            <button class="btn secondary" type="button" id="clearProductForm">Limpar</button>
+          </div>
+        </form>
+        <div class="admin-list">
+          <h3>Produtos cadastrados</h3>
+          <div class="admin-items" id="productAdminList"></div>
+        </div>
+      </div>
+
+      <div class="admin-body hidden" id="partsAdmin">
+        <form class="admin-form" id="partForm">
+          <h3>Peça do PC</h3>
+          <input type="hidden" id="partId">
+          <div class="field">
+            <label for="partCategory">Categoria</label>
+            <select id="partCategory" required>
+              <option>Placa Mãe</option>
+              <option>Processador</option>
+              <option>SSD</option>
+              <option>Memória</option>
+              <option>Gabinete</option>
+              <option>Teclado</option>
+              <option>Mouse</option>
+              <option>Monitor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partName">Nome</label>
+            <input id="partName" required placeholder="Ex.: SSD NVMe 1TB">
+          </div>
+          <div class="field">
+            <label for="partDescription">Descrição</label>
+            <textarea id="partDescription" placeholder="Detalhes técnicos ou recomendação de uso"></textarea>
+          </div>
+          <div class="field">
+            <label for="partPrice">Preço</label>
+            <input id="partPrice" type="number" min="0" step="1" required placeholder="349">
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Salvar peça</button>
+            <button class="btn secondary" type="button" id="clearPartForm">Limpar</button>
+          </div>
+        </form>
+        <div class="admin-list">
+          <h3>Peças cadastradas</h3>
+          <div class="admin-items" id="partAdminList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const siteLogo = document.querySelector('#siteLogo');
+    const logoCandidates = [
+      'nova%20logo.png',
+      'nova%20logo.jpg',
+      'nova%20logo.jpeg',
+      'nova%20logo.webp',
+      'nova%20logo/nova%20logo.png',
+      'nova%20logo/nova%20logo.jpg',
+      'nova%20logo/nova%20logo.jpeg',
+      'nova%20logo/nova%20logo.webp'
+    ];
+
+    function loadLogo(index = 0) {
+      if (!siteLogo || index >= logoCandidates.length) return;
+      siteLogo.onerror = () => loadLogo(index + 1);
+      siteLogo.src = logoCandidates[index];
+    }
+
+    loadLogo();
+
+    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const STORAGE_KEY = 'techbuyAdminData';
+    const API_URL = '/api/data';
+    const AUTH_URL = '/api/auth';
+    const ADMIN_SESSION_KEY = 'techbuyAdminPassword';
+    const partCategories = ['Placa Mãe', 'Processador', 'SSD', 'Memória', 'Gabinete', 'Teclado', 'Mouse', 'Monitor'];
+    const defaultData = {
+      products: [
+        { id: 'prod-1', name: 'Processadores', description: 'CPUs para computadores de escritório, estudo, criação e alta performance.', details: 'Opções Intel e AMD conforme disponibilidade.', price: 499 },
+        { id: 'prod-2', name: 'Computadores', description: 'Máquinas completas para empresas, lojas, estudo, games e projetos especiais.', details: 'Configurações sob medida com montagem e suporte técnico.', price: 1899 },
+        { id: 'prod-3', name: 'Monitores', description: 'Monitores para produtividade, atendimento, CFTV e setups profissionais.', details: 'Modelos Full HD, IPS e alta taxa de atualização.', price: 649 },
+        { id: 'prod-4', name: 'Periféricos', description: 'Teclados, mouses, cabos, acessórios e itens para completar seu ambiente.', details: 'Itens para escritório, residência e setup gamer.', price: 39 }
+      ],
+      parts: [
+        { id: 'part-1', category: 'Placa Mãe', name: 'B550M DDR4', description: 'Boa opção para upgrades AMD.', price: 549 },
+        { id: 'part-2', category: 'Placa Mãe', name: 'B760M DDR5', description: 'Plataforma Intel atual com DDR5.', price: 899 },
+        { id: 'part-3', category: 'Placa Mãe', name: 'X670 Wi-Fi', description: 'Linha avançada com conectividade completa.', price: 1299 },
+        { id: 'part-4', category: 'Processador', name: 'Ryzen 5 / Core i5', description: 'Equilíbrio para trabalho e jogos.', price: 699 },
+        { id: 'part-5', category: 'Processador', name: 'Ryzen 7 / Core i7', description: 'Performance para multitarefa e criação.', price: 1399 },
+        { id: 'part-6', category: 'Processador', name: 'Ryzen 9 / Core i9', description: 'Alto desempenho para projetos pesados.', price: 2499 },
+        { id: 'part-7', category: 'SSD', name: 'SSD 480GB SATA', description: 'Upgrade rápido para uso diário.', price: 229 },
+        { id: 'part-8', category: 'SSD', name: 'SSD NVMe 1TB', description: 'Mais velocidade e espaço para arquivos.', price: 349 },
+        { id: 'part-9', category: 'SSD', name: 'SSD NVMe 2TB', description: 'Armazenamento amplo para games e produção.', price: 699 },
+        { id: 'part-10', category: 'Memória', name: '8GB DDR4', description: 'Uso básico e atendimento.', price: 189 },
+        { id: 'part-11', category: 'Memória', name: '16GB DDR4', description: 'Padrão recomendado para multitarefa.', price: 349 },
+        { id: 'part-12', category: 'Memória', name: '32GB DDR5', description: 'Alta capacidade para máquinas atuais.', price: 599 },
+        { id: 'part-13', category: 'Gabinete', name: 'Office compacto', description: 'Discreto para ambientes corporativos.', price: 249 },
+        { id: 'part-14', category: 'Gabinete', name: 'Gamer vidro lateral', description: 'Visual moderno com boa ventilação.', price: 399 },
+        { id: 'part-15', category: 'Gabinete', name: 'Premium airflow', description: 'Fluxo de ar reforçado para alto desempenho.', price: 649 },
+        { id: 'part-16', category: 'Teclado', name: 'Teclado ABNT2 USB', description: 'Simples, confiável e pronto para trabalho.', price: 59 },
+        { id: 'part-17', category: 'Teclado', name: 'Teclado sem fio', description: 'Mesa mais limpa e confortável.', price: 179 },
+        { id: 'part-18', category: 'Teclado', name: 'Teclado mecânico RGB', description: 'Resposta rápida e iluminação personalizável.', price: 329 },
+        { id: 'part-19', category: 'Mouse', name: 'Mouse USB', description: 'Opção básica para uso diário.', price: 39 },
+        { id: 'part-20', category: 'Mouse', name: 'Mouse sem fio', description: 'Conforto para escritório e home office.', price: 129 },
+        { id: 'part-21', category: 'Mouse', name: 'Mouse gamer sensor pro', description: 'Precisão para jogos e edição.', price: 249 },
+        { id: 'part-22', category: 'Monitor', name: 'Monitor 21,5" Full HD', description: 'Boa definição para trabalho e estudo.', price: 649 },
+        { id: 'part-23', category: 'Monitor', name: 'Monitor 24" IPS', description: 'Cores melhores e bom ângulo de visão.', price: 899 },
+        { id: 'part-24', category: 'Monitor', name: 'Monitor 27" 144Hz', description: 'Mais fluidez para games e produtividade.', price: 1499 }
+      ]
+    };
+
+    let data = loadLocalData();
+    let adminPassword = sessionStorage.getItem(ADMIN_SESSION_KEY) || '';
+
+    const productsGrid = document.querySelector('#productsGrid');
+    const summaryList = document.querySelector('#summaryList');
+    const totalPrice = document.querySelector('#totalPrice');
+    const whatsappBuild = document.querySelector('#whatsappBuild');
+    const adminPanel = document.querySelector('#adminPanel');
+    const openAdmin = document.querySelector('#openAdmin');
+    const closeAdmin = document.querySelector('#closeAdmin');
+    const productForm = document.querySelector('#productForm');
+    const partForm = document.querySelector('#partForm');
+    const productAdminList = document.querySelector('#productAdminList');
+    const partAdminList = document.querySelector('#partAdminList');
+
+    function loadLocalData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.products) && Array.isArray(saved.parts)) return saved;
+      } catch (error) {}
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveLocalData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    async function loadRemoteData() {
+      try {
+        const response = await fetch(API_URL, { cache: 'no-store' });
+        if (!response.ok) return;
+        const remoteData = await response.json();
+        if (!remoteData || !Array.isArray(remoteData.products) || !Array.isArray(remoteData.parts)) return;
+        data = remoteData;
+        saveLocalData();
+        renderAll();
+      } catch (error) {}
+    }
+
+    async function saveData() {
+      saveLocalData();
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-admin-password': adminPassword
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (response.status === 401) {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          adminPassword = '';
+          alert('Senha de administrador inválida. As alterações ficaram salvas apenas neste navegador.');
+          return false;
+        }
+
+        if (!response.ok) {
+          alert('Não foi possível salvar online agora. As alterações ficaram salvas neste navegador.');
+          return false;
+        }
+
+        return true;
+      } catch (error) {
+        alert('Sem conexão com o armazenamento online. As alterações ficaram salvas neste navegador.');
+        return false;
+      }
+    }
+
+    async function verifyAdminPassword(password) {
+      try {
+        const response = await fetch(AUTH_URL, {
+          method: 'POST',
+          headers: { 'x-admin-password': password }
+        });
+
+        return response.ok;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function newId(prefix) {
+      return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+
+    function productIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>';
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = data.products.map((product) => `
+        <article class="product">
+          <div>
+            <div class="product-visual">${productIcon()}</div>
+            <h3>${escapeHtml(product.name)}</h3>
+            <p>${escapeHtml(product.description)}</p>
+            ${product.details ? `<div class="detail">${escapeHtml(product.details)}</div>` : ''}
+          </div>
+          <div class="price">
+            <span>a partir de ${money.format(Number(product.price) || 0)}</span>
+            <a class="buy-mini" href="https://wa.me/5571993019981?text=${encodeURIComponent(`Olá, TechBuy! Tenho interesse no produto: ${product.name}`)}" target="_blank" rel="noopener" aria-label="Comprar ${escapeHtml(product.name)}">+</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPartSelects() {
+      partCategories.forEach((category) => {
+        const select = Array.from(document.querySelectorAll('#monte-seu-pc select')).find((item) => item.dataset.part === category);
+        if (!select) return;
+        const selectedValue = select.value;
+        const options = data.parts
+          .filter((part) => part.category === category)
+          .map((part) => `<option value="${Number(part.price) || 0}" data-name="${escapeHtml(part.name)}">${escapeHtml(part.name)} - ${money.format(Number(part.price) || 0)}</option>`)
+          .join('');
+        select.innerHTML = `<option value="0">Selecione</option>${options}`;
+        select.value = selectedValue;
+      });
+    }
+
+    function updateBuild() {
+      const selects = Array.from(document.querySelectorAll('#monte-seu-pc select'));
+      let total = 0;
+      const rows = selects.map((select) => {
+        const selected = select.options[select.selectedIndex];
+        const value = Number(select.value);
+        total += value;
+        return {
+          part: select.dataset.part,
+          item: value ? selected.dataset.name || selected.textContent : 'Não selecionado'
+        };
+      });
+
+      summaryList.innerHTML = rows.map((row) => `<li><span>${row.part}</span><span>${row.item}</span></li>`).join('');
+      totalPrice.textContent = money.format(total);
+
+      const message = [
+        'Olá, TechBuy! Gostaria de orçamento para este PC:',
+        ...rows.map((row) => `${row.part}: ${row.item}`),
+        `Total estimado: ${money.format(total)}`
+      ].join('\n');
+
+      whatsappBuild.href = `https://wa.me/5571993019981?text=${encodeURIComponent(message)}`;
+    }
+
+    function bindPartSelects() {
+      document.querySelectorAll('#monte-seu-pc select').forEach((select) => {
+        select.removeEventListener('change', updateBuild);
+        select.addEventListener('change', updateBuild);
+      });
+    }
+
+    function renderAdminProducts() {
+      productAdminList.innerHTML = data.products.map((product) => `
+        <div class="admin-item">
+          <div>
+            <strong>${escapeHtml(product.name)} - ${money.format(Number(product.price) || 0)}</strong>
+            <span>${escapeHtml(product.description)}</span>
+          </div>
+          <div class="item-actions">
+            <button class="small-btn" type="button" data-edit-product="${product.id}">Editar</button>
+            <button class="small-btn delete" type="button" data-delete-product="${product.id}">Excluir</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminParts() {
+      partAdminList.innerHTML = data.parts.map((part) => `
+        <div class="admin-item">
+          <div>
+            <strong>${escapeHtml(part.category)}: ${escapeHtml(part.name)} - ${money.format(Number(part.price) || 0)}</strong>
+            <span>${escapeHtml(part.description || 'Sem descrição cadastrada.')}</span>
+          </div>
+          <div class="item-actions">
+            <button class="small-btn" type="button" data-edit-part="${part.id}">Editar</button>
+            <button class="small-btn delete" type="button" data-delete-part="${part.id}">Excluir</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderProducts();
+      renderPartSelects();
+      bindPartSelects();
+      updateBuild();
+      renderAdminProducts();
+      renderAdminParts();
+    }
+
+    function clearProductForm() {
+      productForm.reset();
+      document.querySelector('#productId').value = '';
+    }
+
+    function clearPartForm() {
+      partForm.reset();
+      document.querySelector('#partId').value = '';
+    }
+
+    openAdmin.addEventListener('click', async () => {
+      if (!adminPassword) {
+        const typedPassword = prompt('Digite a senha do administrador:');
+        if (!typedPassword) return;
+        const isValidPassword = await verifyAdminPassword(typedPassword);
+        if (!isValidPassword) {
+          alert('Senha de administrador inválida.');
+          return;
+        }
+        adminPassword = typedPassword;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, adminPassword);
+      } else {
+        const isValidPassword = await verifyAdminPassword(adminPassword);
+        if (!isValidPassword) {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          adminPassword = '';
+          alert('Digite a senha do administrador novamente.');
+          return;
+        }
+      }
+
+      adminPanel.classList.add('open');
+      adminPanel.setAttribute('aria-hidden', 'false');
+    });
+
+    closeAdmin.addEventListener('click', () => {
+      adminPanel.classList.remove('open');
+      adminPanel.setAttribute('aria-hidden', 'true');
+    });
+
+    document.querySelectorAll('[data-admin-tab]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-admin-tab]').forEach((tab) => tab.classList.remove('active'));
+        document.querySelectorAll('.admin-body').forEach((panel) => panel.classList.add('hidden'));
+        button.classList.add('active');
+        document.querySelector(`#${button.dataset.adminTab}`).classList.remove('hidden');
+      });
+    });
+
+    productForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = document.querySelector('#productId').value || newId('prod');
+      const product = {
+        id,
+        name: document.querySelector('#productName').value.trim(),
+        description: document.querySelector('#productDescription').value.trim(),
+        details: document.querySelector('#productDetails').value.trim(),
+        price: Number(document.querySelector('#productPrice').value) || 0
+      };
+      const index = data.products.findIndex((item) => item.id === id);
+      if (index >= 0) data.products[index] = product;
+      else data.products.push(product);
+      await saveData();
+      clearProductForm();
+      renderAll();
+    });
+
+    partForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const id = document.querySelector('#partId').value || newId('part');
+      const part = {
+        id,
+        category: document.querySelector('#partCategory').value,
+        name: document.querySelector('#partName').value.trim(),
+        description: document.querySelector('#partDescription').value.trim(),
+        price: Number(document.querySelector('#partPrice').value) || 0
+      };
+      const index = data.parts.findIndex((item) => item.id === id);
+      if (index >= 0) data.parts[index] = part;
+      else data.parts.push(part);
+      await saveData();
+      clearPartForm();
+      renderAll();
+    });
+
+    productAdminList.addEventListener('click', async (event) => {
+      const editId = event.target.dataset.editProduct;
+      const deleteId = event.target.dataset.deleteProduct;
+      if (editId) {
+        const product = data.products.find((item) => item.id === editId);
+        if (!product) return;
+        document.querySelector('#productId').value = product.id;
+        document.querySelector('#productName').value = product.name;
+        document.querySelector('#productDescription').value = product.description;
+        document.querySelector('#productDetails').value = product.details || '';
+        document.querySelector('#productPrice').value = product.price;
+      }
+      if (deleteId && confirm('Excluir este produto?')) {
+        data.products = data.products.filter((item) => item.id !== deleteId);
+        await saveData();
+        renderAll();
+      }
+    });
+
+    partAdminList.addEventListener('click', async (event) => {
+      const editId = event.target.dataset.editPart;
+      const deleteId = event.target.dataset.deletePart;
+      if (editId) {
+        const part = data.parts.find((item) => item.id === editId);
+        if (!part) return;
+        document.querySelector('#partId').value = part.id;
+        document.querySelector('#partCategory').value = part.category;
+        document.querySelector('#partName').value = part.name;
+        document.querySelector('#partDescription').value = part.description || '';
+        document.querySelector('#partPrice').value = part.price;
+      }
+      if (deleteId && confirm('Excluir esta peça?')) {
+        data.parts = data.parts.filter((item) => item.id !== deleteId);
+        await saveData();
+        renderAll();
+      }
+    });
+
+    document.querySelector('#clearProductForm').addEventListener('click', clearProductForm);
+    document.querySelector('#clearPartForm').addEventListener('click', clearPartForm);
+
+    renderAll();
+    loadRemoteData();
+  </script>
+</body>
+</html>
